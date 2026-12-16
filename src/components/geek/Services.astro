@@ -75,6 +75,7 @@ const pipeline = process.map((p) => p.title.toLowerCase()).join(' -> ');
               <p class="svc-ex-k"><span class="g">&gt;</span> {s.example.label}</p>
               <h3 class="svc-ex-t">{s.example.title}</h3>
               <p class="svc-ex-b">{s.example.body}</p>
+              <div class="svc-stack svc-ex-stack">{s.example.stack.map((x) => <span>{x}</span>)}</div>
             </div>
           )}
           <div class="svc-cta">
@@ -319,6 +320,9 @@ const pipeline = process.map((p) => p.title.toLowerCase()).join(' -> ');
   .svc-main .svc-ex-b {
     font-size: 13px;
     margin: 0;
+  }
+  .svc-ex-stack {
+    margin-top: 10px;
   }
   .svc-cta {
     display: flex;
