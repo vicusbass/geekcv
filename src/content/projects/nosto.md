@@ -7,7 +7,7 @@ url: "https://nosto.ro"
 role: "Web dev"
 stack: ["Astro", "Tailwind", "Sanity.io"]
 shot: "nosto.png"
-order: 8
+order: 10
 asciiFallback: |
   ╭───────────────────────────────────╮
   │  ▢ NOSTO · REAL ESTATE             │

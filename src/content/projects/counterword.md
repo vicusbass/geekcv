@@ -7,7 +7,7 @@ url: "https://counterword.app"
 role: "Solo"
 stack: ["Astro", "Preact", "Cloudflare Workers", "D1"]
 shot: "counterword.png"
-order: 2
+order: 4
 asciiFallback: |
   ╭───────────────────────────────────╮
   │  ◇ COUNTERWORD                     │
