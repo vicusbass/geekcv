@@ -7,5 +7,5 @@ url: "https://intercitytheband.com"
 role: "Web dev"
 stack: ["Astro", "Three.js", "Tailwind", "PageCMS", "Cloudflare Workers"]
 shot: "intercity.png"
-order: 1
+order: 3
 ---

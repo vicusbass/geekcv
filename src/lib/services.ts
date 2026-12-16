@@ -23,11 +23,28 @@ export interface Service {
   cta: string;
   /** Optional partner credited on the card. */
   partner?: { name: string; url: string };
+  /** Optional real build behind this service, for a client whose tool isn't public. */
+  example?: ServiceExample;
 }
 
-type ServiceText = Omit<Service, 'id' | 'stack' | 'partner'>;
+export interface ServiceExample {
+  /** Who it was built for, unnamed: the client describes the tools as internal. */
+  label: string;
+  title: string;
+  body: string;
+}
+
+type ServiceText = Omit<Service, 'id' | 'stack' | 'partner' | 'example'> & {
+  example?: Omit<ServiceExample, 'label'>;
+};
 
 export const SYMBOLD = { name: 'Symbold', url: 'https://www.symbold.ro' };
+
+/** The client behind the examples, described rather than named. */
+const EXAMPLE_LABEL: Record<Lang, string> = {
+  en: 'Built for an innovative Romanian company that makes electrical equipment and builds electrical installations of every kind, solar plants included',
+  ro: 'Construit pentru o firmă inovatoare din România care produce echipamente electrice și execută instalații electrice de orice fel, inclusiv sisteme fotovoltaice',
+};
 
 /** Language-independent facts about each service, in display order. */
 const BASE: Array<Pick<Service, 'id' | 'stack' | 'partner'>> = [
@@ -37,14 +54,23 @@ const BASE: Array<Pick<Service, 'id' | 'stack' | 'partner'>> = [
     stack: ['Astro', 'Next.js', 'React', 'TypeScript', 'Sanity', 'Tailwind', 'Vercel'],
   },
   { id: 'mobile-apps', stack: ['React Native', 'Expo', 'TypeScript'] },
-  { id: 'ai-agents', stack: ['Claude', 'OpenAI', 'MCP', 'Python', 'TypeScript', 'pgvector'] },
-  { id: 'integrations', stack: ['REST', 'GraphQL', 'Webhooks', 'Stripe', 'Python', 'Node.js'] },
+  {
+    id: 'ai-agents',
+    stack: ['Claude', 'OpenAI', 'MCP', 'Python', 'TypeScript', 'pgvector'],
+  },
+  {
+    id: 'integrations',
+    stack: ['REST', 'GraphQL', 'Webhooks', 'Stripe', 'Python', 'Node.js'],
+  },
   { id: 'testing', stack: ['Playwright', 'pytest', 'k6', 'Cypress', 'GitHub Actions'] },
   {
     id: 'backend',
     stack: ['Python', 'FastAPI', 'Django', 'Node.js', 'TypeScript', 'PostgreSQL', 'Docker'],
   },
-  { id: 'crm-erp', stack: ['Frappe', 'ERPNext', 'Python', 'MariaDB', 'PostgreSQL', 'Vue'] },
+  {
+    id: 'crm-erp',
+    stack: ['Frappe', 'ERPNext', 'Python', 'MariaDB', 'PostgreSQL', 'Vue'],
+  },
 ];
 
 const TEXT: Record<Lang, Record<string, ServiceText>> = {
@@ -103,6 +129,10 @@ const TEXT: Record<Lang, Record<string, ServiceText>> = {
       ],
       serviceType: 'AI agent development',
       cta: 'Ask about AI agents',
+      example: {
+        title: 'Tender agent',
+        body: 'Finds public tenders on SEAP that fit the company, downloads the documentation and checks it against their certificates, past contracts and staff. Claude drafts the eligibility matrix; a person reviews and signs it off.',
+      },
     },
     integrations: {
       name: 'Integrations',
@@ -117,6 +147,10 @@ const TEXT: Record<Lang, Record<string, ServiceText>> = {
       ],
       serviceType: 'Systems integration',
       cta: 'Ask about integrations',
+      example: {
+        title: 'Solar portfolio dashboard',
+        body: "One screen for every solar plant they look after, whatever the inverter brand: Huawei, Victron, Solplanet, Sungrow, Sigenergy and Fronius. Power right now, today's yield, batteries and alarms, pulled from each maker's cloud every few minutes.",
+      },
     },
     testing: {
       name: 'Professional testing',
@@ -159,6 +193,10 @@ const TEXT: Record<Lang, Record<string, ServiceText>> = {
       ],
       serviceType: 'Custom CRM and ERP development',
       cta: 'Ask about a CRM or ERP',
+      example: {
+        title: 'Field crew app',
+        body: "The app their solar installation crews use every day: timesheets from the phone, projects and deadlines, leave, materials, the vehicle fleet, and German test reports filled in per inverter. It reads the client's PDF order and sets up the job. Runs on their office server.",
+      },
     },
   },
   ro: {
@@ -216,6 +254,10 @@ const TEXT: Record<Lang, Record<string, ServiceText>> = {
       ],
       serviceType: 'Dezvoltare agenți AI',
       cta: 'Întreabă despre agenți AI',
+      example: {
+        title: 'Agent pentru licitații',
+        body: 'Caută în SEAP licitațiile potrivite pentru firmă, descarcă documentația și o compară cu certificatele, contractele anterioare și oamenii lor. Claude întocmește matricea de eligibilitate, iar un om o verifică și o aprobă.',
+      },
     },
     integrations: {
       name: 'Integrări',
@@ -230,6 +272,10 @@ const TEXT: Record<Lang, Record<string, ServiceText>> = {
       ],
       serviceType: 'Integrare sisteme',
       cta: 'Întreabă despre integrări',
+      example: {
+        title: 'Panou pentru parcul solar',
+        body: 'Un singur ecran pentru toate centralele fotovoltaice pe care le administrează, indiferent de invertor: Huawei, Victron, Solplanet, Sungrow, Sigenergy și Fronius. Puterea de acum, producția de azi, bateriile și alarmele, citite la câteva minute din cloud-ul fiecărui producător.',
+      },
     },
     testing: {
       name: 'Testare profesională',
@@ -272,6 +318,10 @@ const TEXT: Record<Lang, Record<string, ServiceText>> = {
       ],
       serviceType: 'Dezvoltare CRM și ERP personalizat',
       cta: 'Întreabă despre un CRM sau ERP',
+      example: {
+        title: 'Aplicație pentru echipele de montaj',
+        body: 'Aplicația folosită zilnic de echipele de montaj fotovoltaic: pontaj de pe telefon, proiecte și termene, concedii, materiale, parc auto și rapoarte de măsurători în germană, completate pe fiecare invertor. Citește comanda primită în PDF de la beneficiar și creează lucrarea. Rulează pe serverul din birou.',
+      },
     },
   },
 };
@@ -309,7 +359,15 @@ export interface ServicesCopy {
   };
 }
 
-const build = (lang: Lang): Service[] => BASE.map((b) => ({ ...b, ...TEXT[lang][b.id] }));
+const build = (lang: Lang): Service[] =>
+  BASE.map((b) => {
+    const { example, ...text } = TEXT[lang][b.id];
+    return {
+      ...b,
+      ...text,
+      ...(example ? { example: { ...example, label: EXAMPLE_LABEL[lang] } } : {}),
+    };
+  });
 
 export const SERVICES_COPY: Record<Lang, ServicesCopy> = {
   en: {

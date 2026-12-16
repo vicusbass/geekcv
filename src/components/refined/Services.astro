@@ -41,6 +41,13 @@ const other = SERVICES_COPY[copy.lang === 'en' ? 'ro' : 'en'];
         <ul class="rf-svc-inc">
           {s.includes.map((it) => <li>{it}</li>)}
         </ul>
+        {s.example && (
+          <div class="rf-svc-ex">
+            <p class="rf-svc-ex-k">{s.example.label}</p>
+            <h3 class="rf-svc-ex-t">{s.example.title}</h3>
+            <p class="rf-svc-ex-b">{s.example.body}</p>
+          </div>
+        )}
         <div class="rf-svc-stack">
           {s.stack.map((t) => <span class="rf-pill">{t}</span>)}
         </div>
@@ -229,6 +236,31 @@ const other = SERVICES_COPY[copy.lang === 'en' ? 'ro' : 'en'];
     width: 7px;
     height: 7px;
     background: var(--accent);
+  }
+  .rf-svc-ex {
+    margin-top: 20px;
+    padding: 2px 0 2px 16px;
+    border-left: 3px solid var(--accent);
+  }
+  .rf-svc-ex-k {
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+  .rf-svc-ex-t {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--fg);
+    margin: 8px 0 0;
+  }
+  .rf-svc-ex-b {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: 6px 0 0;
   }
   .rf-svc-stack {
     display: flex;

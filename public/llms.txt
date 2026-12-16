@@ -7,11 +7,11 @@
 - [Web design & branding](https://www.vicusbass.com/services#web-design): branding and UI design in partnership with Symbold (https://www.symbold.ro), a branding studio in Cluj.
 - [Websites & web apps](https://www.vicusbass.com/services#websites): Astro, Next.js, React, TypeScript, Sanity CMS, Vercel.
 - [Mobile apps](https://www.vicusbass.com/services#mobile-apps): cross-platform iOS and Android apps.
-- [AI agents](https://www.vicusbass.com/services#ai-agents): support assistants, document extraction, tool-calling agents (MCP), with evals.
-- [Integrations](https://www.vicusbass.com/services#integrations): REST/GraphQL APIs, webhooks, payments, accounting and CRM sync.
+- [AI agents](https://www.vicusbass.com/services#ai-agents): support assistants, document extraction, tool-calling agents (MCP), with evals. Built for an innovative Romanian company that makes electrical equipment and builds electrical installations of every kind, solar plants included: an agent that finds public tenders on SEAP and checks the company's eligibility.
+- [Integrations](https://www.vicusbass.com/services#integrations): REST/GraphQL APIs, webhooks, payments, accounting and CRM sync. Built for the same company: one dashboard for solar plants across six inverter brands (Huawei, Victron, Solplanet, Sungrow, Sigenergy, Fronius).
 - [Software testing & QA automation](https://www.vicusbass.com/services#testing): test strategy, QA audits, Playwright, pytest, k6, CI.
 - [Python & Node.js services](https://www.vicusbass.com/services#backend): APIs, background jobs, scrapers, data pipelines.
-- [Custom CRM & ERP apps](https://www.vicusbass.com/services#crm-erp): Frappe / ERPNext or a custom stack.
+- [Custom CRM & ERP apps](https://www.vicusbass.com/services#crm-erp): Frappe / ERPNext or a custom stack. Built for the same company: a field crew app with timesheets, projects, fleet and test reports for solar installation crews.
 
 ## Pages
 

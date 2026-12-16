@@ -7,5 +7,5 @@ url: "https://mojoradar.com"
 role: "Engineering"
 stack: ["Next.js", "Python", "Playwright", "PostgreSQL", "Supabase", "Vercel"]
 shot: "mojoradar.png"
-order: 0
+order: 2
 ---

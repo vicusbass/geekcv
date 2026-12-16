@@ -7,7 +7,7 @@ url: "https://www.herniacenter.ro/"
 role: "Web dev"
 stack: ["Astro", "Tailwind", "Sanity.io"]
 shot: "herniacenter.png"
-order: 4
+order: 6
 asciiFallback: |
   ╭───────────────────────────────────╮
   │  ⚕ HERNIA · CENTER  ⚕              │

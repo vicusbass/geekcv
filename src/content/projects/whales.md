@@ -7,7 +7,7 @@ url: "https://whales.rocks"
 role: "Solo"
 stack: ["Astro", "MDX"]
 shot: "whale.svg"
-order: 9
+order: 11
 asciiFallback: |
   ╭───────────────────────────────────╮
   │  ≋≋ WHALES.ROCKS ≋≋                │

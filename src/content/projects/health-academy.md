@@ -7,7 +7,7 @@ url: "https://health-academy.ro"
 role: "Web dev"
 stack: ["Astro", "Tailwind"]
 shot: "HealthAcademyLogo.png"
-order: 7
+order: 9
 asciiFallback: |
   ╭───────────────────────────────────╮
   │  ✚ HEALTH ACADEMY                  │

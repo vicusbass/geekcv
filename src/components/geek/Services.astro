@@ -70,6 +70,13 @@ const pipeline = process.map((p) => p.title.toLowerCase()).join(' -> ');
               <a href={s.partner.url} target="_blank" rel="noopener">{s.partner.url.replace('https://', '')} ↗</a>
             </p>
           )}
+          {s.example && (
+            <div class="svc-ex">
+              <p class="svc-ex-k"><span class="g">&gt;</span> {s.example.label}</p>
+              <h3 class="svc-ex-t">{s.example.title}</h3>
+              <p class="svc-ex-b">{s.example.body}</p>
+            </div>
+          )}
           <div class="svc-cta">
             <a class="btn btn-prim" href={contactHref(copy, s)}>$ mail vasile --re "{s.id}"</a>
           </div>
@@ -291,6 +298,27 @@ const pipeline = process.map((p) => p.title.toLowerCase()).join(' -> ');
   .svc-partner a:hover {
     color: var(--term-accent);
     border-color: var(--term-accent);
+  }
+  .svc-ex {
+    border-left: 2px solid var(--term-accent);
+    padding: 2px 0 2px 14px;
+    margin: 4px 0 18px;
+    max-width: 56ch;
+  }
+  .svc-main .svc-ex-k {
+    font-size: 11.5px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .svc-ex-t {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--term-fg);
+    margin: 8px 0 4px;
+  }
+  .svc-main .svc-ex-b {
+    font-size: 13px;
+    margin: 0;
   }
   .svc-cta {
     display: flex;
