@@ -73,7 +73,7 @@ const BASE: Array<Pick<Service, 'id' | 'stack' | 'partner'> & { exampleStack?: s
   },
   {
     id: 'crm-erp',
-    stack: ['Frappe', 'ERPNext', 'Python', 'FastAPI', 'PostgreSQL', 'React', 'Vue'],
+    stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
     exampleStack: ['FastAPI', 'PostgreSQL', 'React', 'Vite', 'Ant Design', 'Docker'],
   },
 ];
@@ -189,11 +189,11 @@ const TEXT: Record<Lang, Record<string, ServiceText>> = {
       name: 'CRM & ERP apps',
       heading: 'Custom CRM & ERP apps',
       summary:
-        "Business software shaped around how you work. Built on Frappe / ERPNext when an open-source base saves months, or from scratch when it doesn't.",
+        'Business software shaped around how you work, not the other way round. Built from scratch on FastAPI, React and PostgreSQL, so the code and the data are yours.',
       includes: [
         'Custom CRM: leads, clients, pipelines, reports',
         'ERP modules: stock, orders, invoicing, HR',
-        'Frappe / ERPNext apps, customisation and hosting',
+        'Works on a phone out in the field, with roles and permissions',
         'Migration from spreadsheets or an old system',
       ],
       serviceType: 'Custom CRM and ERP development',
@@ -314,11 +314,11 @@ const TEXT: Record<Lang, Record<string, ServiceText>> = {
       name: 'Aplicații CRM și ERP',
       heading: 'Aplicații CRM și ERP personalizate',
       summary:
-        'Software de business croit pe felul în care lucrezi. Construit pe Frappe / ERPNext când o bază open-source îți scutește luni de muncă, sau de la zero când nu.',
+        'Software de business croit pe felul în care lucrezi, nu invers. Construit de la zero pe FastAPI, React și PostgreSQL, așa că și codul, și datele sunt ale tale.',
       includes: [
         'CRM personalizat: lead-uri, clienți, pipeline-uri, rapoarte',
         'Module ERP: stocuri, comenzi, facturare, HR',
-        'Aplicații Frappe / ERPNext, personalizare și hosting',
+        'Merge și de pe telefon, pe teren, cu roluri și drepturi de acces',
         'Migrare din Excel sau dintr-un sistem vechi',
       ],
       serviceType: 'Dezvoltare CRM și ERP personalizat',
@@ -382,7 +382,7 @@ export const SERVICES_COPY: Record<Lang, ServicesCopy> = {
     path: '/services',
     title: 'Web, Mobile & AI Development Services · Vasile Pop, Cluj-Napoca',
     description:
-      'Hire a freelance developer in Cluj-Napoca for web design and branding, websites, web and mobile apps, AI agents, API integrations, Python/Node backends, custom CRM/ERP (Frappe) and QA testing. Remote, worldwide.',
+      'Hire a freelance developer in Cluj-Napoca for web design and branding, websites, web and mobile apps, AI agents, API integrations, Python/Node backends, custom CRM/ERP apps and QA testing. Remote, worldwide.',
     services: build('en'),
     process: [
       {
