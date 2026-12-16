@@ -37,7 +37,7 @@ Personal portfolio and freelance storefront for Vasile Pop ("vicusbass"), freela
 - **Two themes, one site:** geek (terminal) and refined (Swiss), chosen at a gate on first visit and stored in the `vp-theme` cookie, read server-side. Pages without a cookie fall back to geek. Either theme links to the other.
 - Services copy lives only in `src/lib/services.ts` (EN + RO); components must not fork it.
 - Languages: English site-wide; Romanian only for services (`/ro/servicii`, hreflang en/ro/x-default). Expanding Romanian is not decided.
-- Services offered (8): web design & branding (with Symbold), websites & web apps, mobile apps, AI agents, integrations, testing (main trade), Python/Node backends, CRM/ERP (Frappe/ERPNext).
+- Services offered (8): web design & branding (with Symbold), websites & web apps, mobile apps, AI agents, integrations, testing (main trade), Python/Node backends, CRM/ERP (custom: FastAPI, React, PostgreSQL).
 - No analytics installed.
 
 ## Brand Commitments

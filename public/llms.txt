@@ -11,7 +11,7 @@
 - [Integrations](https://www.vicusbass.com/services#integrations): REST/GraphQL APIs, webhooks, payments, accounting and CRM sync. Built for the same company: one dashboard for solar plants across six inverter brands (Huawei, Victron, Solplanet, Sungrow, Sigenergy, Fronius).
 - [Software testing & QA automation](https://www.vicusbass.com/services#testing): test strategy, QA audits, Playwright, pytest, k6, CI.
 - [Python & Node.js services](https://www.vicusbass.com/services#backend): APIs, background jobs, scrapers, data pipelines.
-- [Custom CRM & ERP apps](https://www.vicusbass.com/services#crm-erp): Frappe / ERPNext or a custom stack. Built for the same company: a field crew app with timesheets, projects, fleet and test reports for solar installation crews.
+- [Custom CRM & ERP apps](https://www.vicusbass.com/services#crm-erp): built from scratch on FastAPI, React and PostgreSQL. Built for the same company: a field crew app with timesheets, projects, fleet and test reports for solar installation crews.
 
 ## Pages
 
