@@ -32,10 +32,12 @@ export interface ServiceExample {
   label: string;
   title: string;
   body: string;
+  /** What this build actually runs on; it can differ from the service's usual stack. */
+  stack: string[];
 }
 
 type ServiceText = Omit<Service, 'id' | 'stack' | 'partner' | 'example'> & {
-  example?: Omit<ServiceExample, 'label'>;
+  example?: Omit<ServiceExample, 'label' | 'stack'>;
 };
 
 export const SYMBOLD = { name: 'Symbold', url: 'https://www.symbold.ro' };
@@ -47,7 +49,7 @@ const EXAMPLE_LABEL: Record<Lang, string> = {
 };
 
 /** Language-independent facts about each service, in display order. */
-const BASE: Array<Pick<Service, 'id' | 'stack' | 'partner'>> = [
+const BASE: Array<Pick<Service, 'id' | 'stack' | 'partner'> & { exampleStack?: string[] }> = [
   { id: 'web-design', stack: ['Figma', 'Branding', 'UI/UX'], partner: SYMBOLD },
   {
     id: 'websites',
@@ -57,10 +59,12 @@ const BASE: Array<Pick<Service, 'id' | 'stack' | 'partner'>> = [
   {
     id: 'ai-agents',
     stack: ['Claude', 'OpenAI', 'MCP', 'Python', 'TypeScript', 'pgvector'],
+    exampleStack: ['TypeScript', 'Node.js', 'Claude', 'PostgreSQL', 'pg-boss', 'Docker'],
   },
   {
     id: 'integrations',
     stack: ['REST', 'GraphQL', 'Webhooks', 'Stripe', 'Python', 'Node.js'],
+    exampleStack: ['TypeScript', 'Hono', 'Drizzle', 'PostgreSQL', 'React', 'Docker'],
   },
   { id: 'testing', stack: ['Playwright', 'pytest', 'k6', 'Cypress', 'GitHub Actions'] },
   {
@@ -69,7 +73,8 @@ const BASE: Array<Pick<Service, 'id' | 'stack' | 'partner'>> = [
   },
   {
     id: 'crm-erp',
-    stack: ['Frappe', 'ERPNext', 'Python', 'MariaDB', 'PostgreSQL', 'Vue'],
+    stack: ['Frappe', 'ERPNext', 'Python', 'FastAPI', 'PostgreSQL', 'React', 'Vue'],
+    exampleStack: ['FastAPI', 'PostgreSQL', 'React', 'Vite', 'Ant Design', 'Docker'],
   },
 ];
 
@@ -360,12 +365,14 @@ export interface ServicesCopy {
 }
 
 const build = (lang: Lang): Service[] =>
-  BASE.map((b) => {
+  BASE.map(({ exampleStack, ...b }) => {
     const { example, ...text } = TEXT[lang][b.id];
     return {
       ...b,
       ...text,
-      ...(example ? { example: { ...example, label: EXAMPLE_LABEL[lang] } } : {}),
+      ...(example
+        ? { example: { ...example, label: EXAMPLE_LABEL[lang], stack: exampleStack ?? [] } }
+        : {}),
     };
   });
 
