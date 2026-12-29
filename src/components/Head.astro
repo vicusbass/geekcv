@@ -45,7 +45,7 @@ const OG_LOCALE = { en: 'en_US', ro: 'ro_RO' } as const;
 
 const SITE = Astro.site?.toString().replace(/\/$/, '') ?? 'https://www.vicusbass.com';
 // On-demand routes answer on "/cv" and "/cv/"; both canonicalise to the slashless one.
-const canonicalPath = Astro.url.pathname.replace(/^\/(services|projects|cv|blog|contact|ro\/servicii)\/$/, '/$1');
+const canonicalPath = Astro.url.pathname.replace(/^\/(services|projects|cv|blog|contact|about|privacy|ro\/servicii)\/$/, '/$1');
 const canonical = canonicalProp ?? new URL(canonicalPath, SITE).toString();
 const ogImageAbs = ogImage
   ? ogImage.startsWith('http')

@@ -1,0 +1,90 @@
+---
+import type { InfoPage } from '../../lib/info-pages';
+
+interface Props {
+  page: InfoPage;
+}
+
+const { page } = Astro.props;
+const isExternal = (href: string) => href.startsWith('http');
+---
+
+<div class="rf-page">
+  <section class="rf-header-sec">
+    <div class="rf-kicker">{page.kicker}</div>
+    <h1 class="rf-h1">{page.h1}</h1>
+    <p class="rf-intro">{page.intro}</p>
+  </section>
+
+  <div class="rf-info">
+    {page.sections.map((s) => (
+      <section>
+        <h2>{s.heading}</h2>
+        {s.paragraphs.map((p) => <p>{p}</p>)}
+        {s.links && (
+          <ul>
+            {s.links.map((l) => (
+              <li>
+                {isExternal(l.href) ? (
+                  <a class="rf-textlink" href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>
+                ) : (
+                  <a class="rf-textlink" href={l.href}>{l.label}</a>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))}
+  </div>
+</div>
+
+<style>
+  .rf-page {
+    animation: vp-fade 0.5s ease both;
+  }
+  .rf-header-sec {
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .rf-h1 {
+    font-family: var(--display);
+    font-weight: var(--h-weight);
+    font-size: clamp(34px, 4.6vw, 54px);
+    color: var(--fg);
+    margin: 16px 0 0;
+    letter-spacing: var(--h-ls);
+  }
+  .rf-intro {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 54ch;
+    margin: 16px 0 0;
+  }
+  .rf-info {
+    max-width: 680px;
+    padding-top: 12px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--fg);
+  }
+  .rf-info h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: var(--h-ls);
+    margin: 32px 0 10px;
+  }
+  .rf-info p {
+    margin: 0 0 14px;
+  }
+  .rf-info ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+  }
+</style>

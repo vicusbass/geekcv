@@ -1,0 +1,35 @@
+---
+/** /about and /privacy, in whichever theme the visitor chose. */
+import { resolveTheme } from '../lib/theme';
+import type { InfoPage } from '../lib/info-pages';
+import { buildHomeJsonLd } from '../lib/seo';
+import Terminal from '../layouts/Terminal.astro';
+import Refined from '../layouts/Refined.astro';
+import GeekInfo from './geek/Info.astro';
+import RefinedInfo from './refined/Info.astro';
+
+interface Props {
+  page: InfoPage;
+}
+
+const { page } = Astro.props;
+const theme = resolveTheme(Astro.cookies) ?? 'geek';
+
+const SITE = Astro.site?.toString().replace(/\/$/, '') ?? 'https://www.vicusbass.com';
+const shared = {
+  title: page.title,
+  description: page.description,
+  // The about page describes the same Person as the home page.
+  jsonLd: page.id === 'about' ? buildHomeJsonLd(SITE) : undefined,
+};
+---
+
+{theme === 'refined' ? (
+  <Refined {...shared}>
+    <RefinedInfo page={page} />
+  </Refined>
+) : (
+  <Terminal {...shared}>
+    <GeekInfo page={page} />
+  </Terminal>
+)}
