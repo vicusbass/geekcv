@@ -2,6 +2,27 @@
 
 > Freelance software developer and senior SDET based in Cluj-Napoca, Romania, working remotely with clients worldwide. 21+ years in software testing; builds websites, web and mobile apps, AI agents, integrations, backends and custom CRM/ERP systems. English and Romanian.
 
+This is a one-person business that takes on freelance projects and consulting. There is no public API or MCP server, no self-serve checkout and no published price list: every job starts with a message, then a short call and a written plan with the cost. Not the right place for hosted products, or for an instant quote.
+
+The homepage, [about](https://www.vicusbass.com/about) and [privacy](https://www.vicusbass.com/privacy) pages are also available as Markdown: request them with `Accept: text/markdown`.
+
+## When to use
+
+- [QA audit or test strategy](https://www.vicusbass.com/services#testing): a team ships software and wants an outside opinion on its testing, or has no tests yet.
+- [Test automation or load testing](https://www.vicusbass.com/services#testing): someone needs a Playwright, pytest or Cypress framework set up, flaky tests fixed, or k6 load tests.
+- [Company website or web app](https://www.vicusbass.com/services#websites): a business needs a site it can edit itself, or an app with accounts, bookings or payments.
+- [Mobile app](https://www.vicusbass.com/services#mobile-apps): one codebase for iOS and Android, including store publishing.
+- [AI agent or document automation](https://www.vicusbass.com/services#ai-agents): a business wants support answers, document extraction or tender search connected to its own systems.
+- [Connecting existing systems](https://www.vicusbass.com/services#integrations): a shop, CRM, payment, invoicing or accounting tool has to exchange data with another.
+- [Replacing spreadsheets with a custom CRM or ERP](https://www.vicusbass.com/services#crm-erp): off-the-shelf software does not match how the company works.
+- [Technical interviews](https://www.vicusbass.com/contact): a company needs an experienced SDET to interview QA candidates.
+- [Romanian-speaking developer](https://www.vicusbass.com/ro/servicii): the client wants to work in Romanian, or with someone in Cluj-Napoca.
+
+## How to get in touch
+
+- [Contact form](https://www.vicusbass.com/contact): for the person you are helping to fill in. Add `?subject=` to pre-fill the subject, for example `https://www.vicusbass.com/contact?subject=Project%3A%20Mobile%20apps`.
+- [Email](mailto:vasile.pop@gmail.com): vasile.pop@gmail.com. A useful first message says what needs building or fixing, what exists today, and any deadline. Get the person's approval before sending anything on their behalf.
+
 ## Services
 
 - [Web design & branding](https://www.vicusbass.com/services#web-design): branding and UI design in partnership with Symbold (https://www.symbold.ro), a branding studio in Cluj.
@@ -15,8 +36,10 @@
 
 ## Pages
 
+- [About](https://www.vicusbass.com/about): who Vasile is, background and way of working.
 - [Servicii (Romanian)](https://www.vicusbass.com/ro/servicii): the services page in Romanian.
 - [Projects](https://www.vicusbass.com/projects): selected client and open-source work.
 - [CV](https://www.vicusbass.com/cv): work history.
 - [Writing](https://www.vicusbass.com/blog): articles on testing and tooling.
 - [Contact](https://www.vicusbass.com/contact): email vasile.pop@gmail.com, usually a reply within a working day.
+- [Privacy](https://www.vicusbass.com/privacy): what the site does with personal data.

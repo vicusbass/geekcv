@@ -10,7 +10,7 @@ const SITE = 'https://www.vicusbass.com';
 const SERVICES_EN = `${SITE}/services`;
 const SERVICES_RO = `${SITE}/ro/servicii`;
 const TOP_LEVEL_SLASHED =
-  /^https:\/\/www\.vicusbass\.com\/(services|projects|cv|blog|contact|ro\/servicii)\/$/;
+  /^https:\/\/www\.vicusbass\.com\/(services|projects|cv|blog|contact|about|privacy|ro\/servicii)\/$/;
 
 // Blog posts render on demand (cookie-based theme), so the sitemap can't
 // auto-discover them from the static build. Derive their URLs from the content
@@ -84,7 +84,7 @@ export default defineConfig({
         }
         return item;
       },
-      // The six top-level routes render on demand (cookie-based theme), so the
+      // The top-level routes render on demand (cookie-based theme), so the
       // sitemap can't auto-discover them from the static build output. List them
       // explicitly. Detail routes (/blog/*, /projects/*) stay prerendered and
       // are picked up automatically.
@@ -96,6 +96,8 @@ export default defineConfig({
         `${SITE}/cv`,
         `${SITE}/blog`,
         `${SITE}/contact`,
+        `${SITE}/about`,
+        `${SITE}/privacy`,
         ...blogPages,
       ],
     }),

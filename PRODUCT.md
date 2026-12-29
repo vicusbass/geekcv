@@ -33,9 +33,11 @@ Personal portfolio and freelance storefront for Vasile Pop ("vicusbass"), freela
 ## Capabilities and Constraints
 
 - Astro 7 SSR on Vercel (`@astrojs/vercel` pinned to 11.0.12), Node >=22.12, Tailwind v4. Site: https://www.vicusbass.com.
-- Routes: `/` (gate or themed home), `/services`, `/ro/servicii`, `/projects`, `/projects/[slug]` (prerendered, terminal layout only), `/cv`, `/blog`, `/blog/[slug]`, `/contact`, `/api/contact`.
+- Routes: `/` (gate or themed home), `/services`, `/ro/servicii`, `/projects`, `/projects/[slug]` (prerendered, terminal layout only), `/cv`, `/blog`, `/blog/[slug]`, `/contact`, `/about`, `/privacy`, `/api/contact`.
 - **Two themes, one site:** geek (terminal) and refined (Swiss), chosen at a gate on first visit and stored in the `vp-theme` cookie, read server-side. Pages without a cookie fall back to geek. Either theme links to the other.
 - Services copy lives only in `src/lib/services.ts` (EN + RO); components must not fork it.
+- Agents: `src/middleware.ts` serves Markdown for `/`, `/about`, `/privacy` and 404s when `Accept` prefers `text/markdown`; `public/llms.txt` says when to use the site. `npm test` builds and checks this.
+- About and privacy copy lives only in `src/lib/info-pages.ts`. Update the privacy page when data handling changes (new cookie, analytics, email provider).
 - Languages: English site-wide; Romanian only for services (`/ro/servicii`, hreflang en/ro/x-default). Expanding Romanian is not decided.
 - Services offered (8): web design & branding (with Symbold), websites & web apps, mobile apps, AI agents, integrations, testing (main trade), Python/Node backends, CRM/ERP (custom: FastAPI, React, PostgreSQL).
 - No analytics installed.
